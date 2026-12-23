@@ -22,9 +22,13 @@ List of all:
 
 ## Installation
 
+Requires [A0 Lite](https://github.com/agent0ai/a0lite) 0.13.1 or newer, below 1.0.
+
+```sh
+a0lite plugins install -y cheeseonamonkey/a0lite-shortcuts
 ```
 
-```
+If a session is already running, use `/reload` to load the plugin. Then run `a0lite shortcuts` or `/shortcuts` inside the session.
 
 ## Usage
 
