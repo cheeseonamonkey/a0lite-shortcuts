@@ -1,4 +1,5 @@
 # shortcuts
+[![A0 Lite Plugin](https://api.agent-zero.ai/lite/plugins/badge.svg?repo=cheeseonamonkey/a0lite-shortcuts)](https://www.agent-zero.ai/p/lite/plugins/?repo=cheeseonamonkey/a0lite-shortcuts)
 
 One control surface for A0 Lite's commands, covering both faces: `a0lite <name>` from a shell and `/name` in the session.
 
