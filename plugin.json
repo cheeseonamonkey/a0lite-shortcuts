@@ -1,0 +1,7 @@
+{
+  "name": "local/shortcuts",
+  "title": "Shortcuts",
+  "description": "One control surface for both faces: which commands run from a shell and as /commands in the session, CLI aliases, default args, shell completions, keyboard hotkeys, and a TUI editor",
+  "version": "0.2.0",
+  "a0lite": ">=0.13.1,<1"
+}

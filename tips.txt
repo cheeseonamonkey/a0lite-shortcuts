@@ -1,0 +1,2 @@
+shortcuts: `a0lite r` resumes a saved chat, `a0lite i` shows the info; the table is `a0lite shortcuts`.
+hotkeys: bind a supported key to a command with `a0lite shortcuts keys set f6 '! status'`; `a0lite shortcuts keys` lists them.

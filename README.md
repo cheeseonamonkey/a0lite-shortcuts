@@ -1,0 +1,71 @@
+# shortcuts
+
+One control surface for A0 Lite's commands, covering both faces: `a0lite <name>` from a shell and `/name` in the session.
+
+## The table
+
+`~/.a0lite/shortcuts.csv`, one row per command:
+
+| column | meaning |
+| --- | --- |
+| `command` | canonical command name |
+| `cli` | `true`/`false` — runs as `a0lite <name>` from a shell |
+| `slash` | `true`/`false` — runs as `/<name>` in the session (menu, `/help`, dispatch) |
+| `aliases` | space-separated CLI-only short names |
+| `args` | default arguments for an alias; arguments you type replace them |
+| `description` | written once when the row is created |
+
+Rows appear by themselves — first run, plugin install/remove/toggle, every exit and reload. Your cells are never overwritten; unknown columns survive.
+
+Seeded on first run: `resume` gets alias `r`, `info` gets alias `i`; `acp` and `pipe` start off for the session; `c`, `p`, `complete`, `completions` are CLI-only; `hide` and `show` are off both faces (listed gray with `· hidden` in the dialog).
+
+## Commands
+
+- `a0lite shortcuts` — the dialog (primary): pick a command, toggle `cli`/`slash`, edit `alias`/`args`/`description`. In the list, press **c** to toggle `cli` and **s** to toggle `slash` on the highlighted command without opening it; commands hidden from both faces are gray with `· hidden`. Without a terminal it prints the table.
+- `a0lite shortcuts set <command> <cli|slash|alias|args|description> <value>`
+- `a0lite shortcuts sync | path | prune | edit`
+- `a0lite shortcuts keys [set <key> <action> [description] | rm <key> | path]` — keyboard bindings
+- `a0lite c [command]` — continue the latest chat of this directory.
+- `a0lite p <prompt>` — one headless turn; reply text on stdout, everything else on stderr. Also reads the prompt from stdin when no argument is given.
+- `a0lite r` — alias for `resume`. `a0lite i` — alias for `info`.
+
+Notes:
+
+- Aliases work from a shell only (`a0lite c`, `-c`, `/c` all expand); `/c` in a session is unknown by design.
+- Masking is spelling-proof: with `exit` masked from the CLI, `a0lite exit`, `a0lite --exit`, `a0lite ---exit` all answer `Unknown command`.
+- Masking a command removes its bundled aliases too (`quit` rides with `exit`).
+- `set` and the dialog apply at once in the session that made the change; a hand-edited CSV applies after `/reload`.
+- `shortcuts` cannot be masked off both faces; `complete` keeps the shell face.
+- `shortcuts edit` opens `$EDITOR` from a shell; inside a session it names the file instead.
+
+## Hotkeys
+
+The session box answers the keys you bind here before their built-in meaning; an unbound key behaves exactly as before. Bindings live in `~/.a0lite/hotkeys.csv` (`key,action,description`) and are managed from a shell with `a0lite shortcuts keys`, or in the dialog: `/shortcuts`, Enter on the `hotkeys` entry — there `a` adds, `d` removes, and `r` reloads the file. One binding per key: setting an existing key replaces its action. Changes write immediately. Hotkeys do not hide commands; command visibility remains exclusively in `shortcuts.csv`.
+
+- `a0lite shortcuts keys` — list bindings (with a terminal, opens the editor).
+- `a0lite shortcuts keys set <key> <action>` — bind. `<action>` is a command line to submit (e.g. `! pwd`, `/clear`), or the built-ins `history-up` / `history-down`. Setting an existing key replaces its action.
+- `a0lite shortcuts keys rm <key>` — unbind. `a0lite shortcuts keys path` names the file.
+- Keys are the input-box key names: `up`, `down`, `left`, `right`, `home`, `end`, `tab`, `enter`, `escape`, `cancel`, `undo`, `redo`, `backspace`, `delete`, `f2`–`f8`, and the decoded `ctrl+…` / `shift+…` variants listed by `a0lite shortcuts keys` errors.
+- Up already browses this session's inputs by default (a parked draft is restored). Bind another key to `history-up` / `history-down` if you want a different one.
+
+## Shell completions
+
+A static words file, `~/.a0lite/shortcuts.words`, is refreshed whenever the table changes — no program runs per TAB.
+
+Bash (`~/.bashrc`):
+
+```sh
+eval "$(a0lite completions bash)"
+```
+
+Zsh (`~/.zshrc`, after `compinit`):
+
+```zsh
+eval "$(a0lite completions zsh)"
+```
+
+Or as an autoloaded completion:
+
+```sh
+a0lite completions zsh > ~/.zsh/completions/_a0lite
+```
