@@ -120,3 +120,5 @@ Or as an autoloaded completion:
 ```sh
 a0lite completions zsh > ~/.zsh/completions/_a0lite
 ```
+
+<img src="https://cheeseonamonkey.goatcounter.com/count?p=/readme/a0lite-shortcuts" alt="">
