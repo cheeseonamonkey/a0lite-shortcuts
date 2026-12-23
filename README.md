@@ -2,37 +2,28 @@
 
 One control surface for A0 Lite's commands, covering both faces: `a0lite <name>` from a shell and `/name` in the session.
 
-- Pick and choose what you want shown as a CLI command, or a slash command.
-- Adds CLI tab completion to bash/zsh!
+- Pick and choose what you want shown as a CLI command or a slash command.
+- Use tab completion with bash/zsh!
 - Hide commands entirely if you don't use them.
-- Edit shown UI descriptions.
+- Edit command descriptions.
 - Set your own aliases, arguments, and keyboard shortcuts.
 
 
 <details><summary>TUI controls</summary>
-Customizing one:
-<img width="901" height="173" alt="Screenshot_2026-12-22_23-38-32" src="https://github.com/user-attachments/assets/2df2e143-0706-42a4-9eb7-f532cbcd637e" 
+
+One:
+<img width="901" height="173" alt="Screenshot_2026-12-22_23-38-32" src="https://github.com/user-attachments/assets/2df2e143-0706-42a4-9eb7-f532cbcd637e" />
 
 List of all:
 <img width="943" height="263" alt="Screenshot_2026-12-22_23-41-05" src="https://github.com/user-attachments/assets/07d184ad-e831-48b6-b268-72e7521909dd" />
 </details>
 
-## The table
 
-Config is defined in a simple elegant CSV file, `~/.a0lite/shortcuts.csv`, one row per command:
+## Installation
 
-| column | meaning |
-| --- | --- |
-| `command` | canonical command name |
-| `cli` | `true`/`false` — runs as `a0lite <name>` from a shell |
-| `slash` | `true`/`false` — runs as `/<name>` in the session (menu, `/help`, dispatch) |
-| `aliases` | space-separated CLI-only short names |
-| `args` | default arguments for an alias; arguments you type replace them |
-| `description` | written once when the row is created |
+```
 
-Rows appear by themselves — first run, plugin install/remove/toggle, every exit and reload. Your cells are never overwritten; unknown columns survive.
-
-Seeded on first run: `resume` gets alias `r`, `info` gets alias `i`; `acp` and `pipe` start off for the session; `c`, `p`, `complete`, `completions` are CLI-only; `hide` and `show` are off both faces (listed gray with `· hidden` in the dialog).
+```
 
 ## Usage
 
@@ -54,16 +45,36 @@ CLI usage:
 - `a0lite shortcuts sync | path | prune | edit`
 - `a0lite shortcuts keys [set <key> <action> [description] | rm <key> | path]` — keyboard bindings
 
+### The table
 
-Notes:
+Internally, config is defined in a simple elegant CSV file, `~/.a0lite/shortcuts.csv`, one row per command.
 
-- By default:
-  - this plugin will disable the `/hide` command as it supercedes it.
-  - also overrides/sets some default aliases:
-    - `a0lite c [command]` — continue the latest chat of this directory.
-    - `a0lite p <prompt>` — one headless turn; reply text on stdout, everything else on stderr. Also reads the prompt from stdin when no argument is given.
-    - `a0lite r` — alias for `resume`.
-    - `a0lite i` — alias for `info`.
+| column | meaning |
+| --- | --- |
+| `command` | canonical command name |
+| `cli` | `true`/`false` — runs as `a0lite <name>` from a shell |
+| `slash` | `true`/`false` — runs as `/<name>` in the session (menu, `/help`, dispatch) |
+| `aliases` | space-separated CLI-only short names |
+| `args` | default arguments for an alias; arguments you type replace them |
+| `description` | written once when the row is created |
+
+Rows appear by themselves — first run, plugin install/remove/toggle, every exit and reload. Your cells are never overwritten; unknown columns survive.
+
+
+
+## Notes:
+
+By default, plugin will seed:
+
+- `/hide` and `/show` commands as it supercedes it.
+- `acp` and `pipe` set to CLI commands only.
+- also overrides/sets some default aliases:
+- `a0lite c [command]` — continue the latest chat of this directory.
+- `a0lite p <prompt>` — one headless turn; reply text on stdout, everything else on stderr. Also reads the prompt from stdin when no argument is given.
+- `a0lite r` — alias for `resume`.
+- `a0lite i` — alias for `info`.
+
+
 - Aliases work from a shell only (`a0lite c`, `-c`, `/c` all expand); `/c` in a session is unknown by design.
 - Masking is spelling-proof: with `exit` masked from the CLI, `a0lite exit`, `a0lite --exit`, `a0lite ---exit` all answer `Unknown command`.
 - Masking a command removes its bundled aliases too (`quit` rides with `exit`).
