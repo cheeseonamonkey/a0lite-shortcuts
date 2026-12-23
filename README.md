@@ -1,10 +1,10 @@
 # shortcuts
 [![A0 Lite Plugin](https://api.agent-zero.ai/lite/plugins/badge.svg?repo=cheeseonamonkey/a0lite-shortcuts)](https://www.agent-zero.ai/p/lite/plugins/?repo=cheeseonamonkey/a0lite-shortcuts)
 
-One control surface for A0 Lite's commands, covering both faces: `a0lite <name>` from a shell and `/name` in the session.
+Single easy control surface for A0 Lite's commands, covering both faces: `a0lite <name>` from a shell and `/name` in the session.
 
-- Pick and choose what you want shown as a CLI command or a slash command.
-- Use tab completion with bash/zsh!
+- Choose what you want shown as a *CLI command* or a *slash command*.
+- Automatic *tab completion* with bash/zsh.
 - Hide commands entirely if you don't use them.
 - Edit command descriptions.
 - Set your own aliases, arguments, and keyboard shortcuts.
