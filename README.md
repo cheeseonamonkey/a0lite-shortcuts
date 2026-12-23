@@ -2,9 +2,17 @@
 
 One control surface for A0 Lite's commands, covering both faces: `a0lite <name>` from a shell and `/name` in the session.
 
+Pick and choose what you weant shown as a CLI command and a slash command. And set your own aliases and shortcuts.
+
+
+<details><summary>TUI controls</summary>
+<img width="901" height="173" alt="Screenshot_2026-12-22_23-38-32" src="https://github.com/user-attachments/assets/2df2e143-0706-42a4-9eb7-f532cbcd637e" />
+<img width="943" height="263" alt="Screenshot_2026-12-22_23-41-05" src="https://github.com/user-attachments/assets/07d184ad-e831-48b6-b268-72e7521909dd" />
+</details>
+
 ## The table
 
-`~/.a0lite/shortcuts.csv`, one row per command:
+Config is defined in a simple elegant CSV file, `~/.a0lite/shortcuts.csv`, one row per command:
 
 | column | meaning |
 | --- | --- |
