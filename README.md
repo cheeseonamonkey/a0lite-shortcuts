@@ -119,5 +119,7 @@ Or as an autoloaded completion:
 a0lite completions zsh > ~/.zsh/completions/_a0lite
 ```
 
+---
+
 *by [cheeseonamonkey](https://github.com/cheeseonamonkey)*
 ![](https://cheeseonamonkey.goatcounter.com/count?p=/readme/a0lite-shortcuts)
