@@ -13,11 +13,11 @@ Single easy control surface for A0 Lite's commands, covering both faces: `a0lite
 
 One:
 
-![](https://github.com/user-attachments/assets/2df2e143-0706-42a4-9eb7-f532cbcd637e)
+![Shortcuts TUI — single command view](https://raw.githubusercontent.com/cheeseonamonkey/a0lite-shortcuts/main/assets/tui-one.png)
 
 List of all:
 
-![](https://github.com/user-attachments/assets/07d184ad-e831-48b6-b268-72e7521909dd)
+![Shortcuts TUI — list of all commands](https://raw.githubusercontent.com/cheeseonamonkey/a0lite-shortcuts/main/assets/tui-all.png)
 
 ## Installation
 
@@ -118,3 +118,6 @@ Or as an autoloaded completion:
 ```sh
 a0lite completions zsh > ~/.zsh/completions/_a0lite
 ```
+
+<sub>by [cheeseonamonkey](https://github.com/cheeseonamonkey)</sub>
+![](https://cheeseonamonkey.goatcounter.com/count?p=/readme/a0lite-shortcuts)
