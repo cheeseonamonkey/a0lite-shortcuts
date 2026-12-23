@@ -69,6 +69,8 @@ Rows appear by themselves — first run, plugin install/remove/toggle, every exi
 
 ## Notes:
 
+### Defaults:
+
 By default, plugin will seed:
 
 - `/hide` and `/show` commands as it supercedes it.
@@ -79,7 +81,7 @@ By default, plugin will seed:
 - `a0lite r` — alias for `resume`.
 - `a0lite i` — alias for `info`.
 
-
+### Also:
 - Aliases work from a shell only (`a0lite c`, `-c`, `/c` all expand); `/c` in a session is unknown by design.
 - Masking is spelling-proof: with `exit` masked from the CLI, `a0lite exit`, `a0lite --exit`, `a0lite ---exit` all answer `Unknown command`.
 - Masking a command removes its bundled aliases too (`quit` rides with `exit`).
