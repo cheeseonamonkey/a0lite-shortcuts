@@ -9,16 +9,15 @@ Single easy control surface for A0 Lite's commands, covering both faces: `a0lite
 - Edit command descriptions.
 - Set your own aliases, arguments, and keyboard shortcuts.
 
-
-<details><summary>TUI controls</summary>
+## TUI controls
 
 One:
-<img width="901" height="173" alt="Screenshot_2026-12-22_23-38-32" src="https://github.com/user-attachments/assets/2df2e143-0706-42a4-9eb7-f532cbcd637e" />
+
+![](https://github.com/user-attachments/assets/2df2e143-0706-42a4-9eb7-f532cbcd637e)
 
 List of all:
-<img width="943" height="263" alt="Screenshot_2026-12-22_23-41-05" src="https://github.com/user-attachments/assets/07d184ad-e831-48b6-b268-72e7521909dd" />
-</details>
 
+![](https://github.com/user-attachments/assets/07d184ad-e831-48b6-b268-72e7521909dd)
 
 ## Installation
 
@@ -36,7 +35,7 @@ If a session is already running, use `/reload` to load the plugin. Then run `a0l
 
 - `a0lite shortcuts` or `/shortcuts` inside the agent TUI will show all commands
   - pick a item,
-  - toggle `cli`/`slash` to hide from view 
+  - toggle `cli`/`slash` to hide from view
   - edit `alias`/`args`/`description`.
   - In the list:
     - press **c** to toggle `cli` and
@@ -64,7 +63,6 @@ Internally, config is defined in a simple elegant CSV file, `~/.a0lite/shortcuts
 | `description` | written once when the row is created |
 
 Rows appear by themselves — first run, plugin install/remove/toggle, every exit and reload. Your cells are never overwritten; unknown columns survive.
-
 
 
 ## Notes:
@@ -120,5 +118,3 @@ Or as an autoloaded completion:
 ```sh
 a0lite completions zsh > ~/.zsh/completions/_a0lite
 ```
-
-<img src="https://cheeseonamonkey.goatcounter.com/count?p=/readme/a0lite-shortcuts" alt="">
